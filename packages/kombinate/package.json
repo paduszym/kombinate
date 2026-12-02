@@ -1,0 +1,50 @@
+{
+  "name": "kombinate",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "TypeScript-based Kubernetes manifest generator",
+  "author": "Mateusz Paduszyński <paduszym@gmail.com>",
+  "license": "MIT",
+  "keywords": [
+    "kombinate",
+    "kubernetes",
+    "generator",
+    "typescript"
+  ],
+  "homepage": "https://github.com/paduszym/kombinate/tree/main/packages/kombinate",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paduszym/kombinate.git",
+    "directory": "packages/kombinate"
+  },
+  "bugs": {
+    "url": "https://github.com/paduszym/kombinate/issues"
+  },
+  "files": [
+    "dist",
+    "types.d.ts"
+  ],
+  "bin": {
+    "kombinate": "./dist/bin/kombinate.js"
+  },
+  "engines": {
+    "node": ">=24.22"
+  },
+  "dependencies": {
+    "tslib": "2.9.1",
+    "tsx": "4.23.15",
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3 || ^6.x"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.js"
+    },
+    "./types": {
+      "types": "./types.d.ts"
+    }
+  }
+}

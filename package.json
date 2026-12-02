@@ -1,0 +1,31 @@
+{
+  "name": "kombinate-sources",
+  "version": "0.0.0-development",
+  "private": true,
+  "engines": {
+    "node": ">=24.22"
+  },
+  "scripts": {
+    "build:packages/kombinate": "tsc -p packages/kombinate",
+    "eslint": "eslint .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.14.0",
+    "eslint-plugin-import-x": "4.17.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.0",
+    "prettier": "3.9.10",
+    "tslib": "2.9.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "yaml": "2.9.1"
+  },
+  "lint-staged": {
+    "*": "prettier -w -u",
+    "*.{js,mjs,ts,mts}": "eslint --fix"
+  }
+}
