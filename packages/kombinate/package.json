@@ -1,6 +1,6 @@
 {
   "name": "kombinate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "TypeScript-based Kubernetes manifest generator",
   "author": "Mateusz Paduszyński <paduszym@gmail.com>",

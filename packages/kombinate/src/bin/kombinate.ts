@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import type { RegisterHooksOptions } from 'node:module';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { tsImport } from 'tsx/esm/api';
@@ -66,29 +66,32 @@ async function build(cwd: string, dir: string) {
     fatal(`unable to find tsconfig for kombination '${kombinationFile}'`);
   }
 
-  const { config: json, error } = ts.readConfigFile(tsconfigFile, ts.sys.readFile);
-  if (error !== undefined) {
-    const message = ts.flattenDiagnosticMessageText(error.messageText, '\n');
-    fatal(`unable to read tsconfig from '${tsconfigFile}': ${message}`);
-  }
-
-  const tsconfigJson = { ...json, include: [], exclude: [], files: [''] };
-  const { options, errors } = ts.parseJsonConfigFileContent(
-    tsconfigJson,
-    ts.sys,
-    kombinationDir,
-    undefined,
+  const parsedCommandLine = ts.getParsedCommandLineOfConfigFile(
     tsconfigFile,
+    { noEmit: true, skipLibCheck: true },
+    {
+      ...ts.sys,
+      getCurrentDirectory: () => dirname(tsconfigFile),
+      onUnRecoverableConfigFileDiagnostic: (diagnostic) => {
+        const message = ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n');
+        fatal(`unable to parse tsconfig from '${tsconfigFile}': ${message}`);
+      },
+    },
   );
-  if (errors.length > 0) {
-    const message = errors.map(({ messageText }) => ts.flattenDiagnosticMessageText(messageText, '\n')).join('\n');
+  if (parsedCommandLine === undefined) {
+    fatal(`unable to parse tsconfig from '${tsconfigFile}'`);
+  }
+  if (parsedCommandLine.errors.length > 0) {
+    const message = parsedCommandLine.errors
+      .map(({ messageText }) => ts.flattenDiagnosticMessageText(messageText, '\n'))
+      .join('\n');
     fatal(`unable to parse tsconfig from '${tsconfigFile}': ${message}`);
   }
 
   const program = ts.createProgram({
     rootNames: [kombinationFile],
     options: {
-      ...options,
+      ...parsedCommandLine.options,
       skipLibCheck: true,
       noEmit: true,
     },
